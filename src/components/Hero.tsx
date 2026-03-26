@@ -13,7 +13,7 @@ const Hero = () => {
         <span className="bg-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full">
           Say Hello
         </span>
-        <span className="text-muted-foreground text-sm border-white">to Idea Convergence</span>
+        <span className="text-sm text-white">to Idea Convergence</span>
       </div>
 
       {/* Heading */}
@@ -23,7 +23,7 @@ const Hero = () => {
       </h1>
 
       {/* Subtext */}
-      <p className="text-muted-foreground max-w-lg mx-auto text-base md:text-lg mb-8">
+      <p className="max-w-lg mx-auto text-base md:text-lg mb-8 text-white">
         At Idea Convergence, we bring ideas to life with purpose,
         passion, and innovation, where ideas meet mastery, setting
         you apart from the competition.
