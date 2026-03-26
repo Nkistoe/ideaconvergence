@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         display: ["Brockmann", "sans-serif"],
-        body: ["DM Sans", "sans-serif"],
+        body: ["Poppins", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
