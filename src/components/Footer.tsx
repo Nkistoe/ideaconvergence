@@ -11,12 +11,7 @@ const Footer = () => {
           {/* Logo */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">IC</span>
-              </div>
-              <span className="font-display text-lg text-foreground">
-                Idea<span className="text-primary">Convergence</span>
-              </span>
+              <img src="https://ideaconvergence.com/wp-content/uploads/2023/04/idea-convergence-white.svg" alt="Idea Convergence" className="h-8" />
             </div>
           </div>
 
