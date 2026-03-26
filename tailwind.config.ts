@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Playfair Display", "serif"],
+        display: ["Brockmann", "sans-serif"],
         body: ["DM Sans", "sans-serif"],
       },
       colors: {
