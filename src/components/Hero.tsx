@@ -1,15 +1,15 @@
-import lightbulbImg from "@/assets/lightbulb-hero.png";
+
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center text-center pt-20 px-4">
       {/* Lightbulb */}
       <div className="mb-6 animate-float">
-        <img src={lightbulbImg} alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
+        <img src="/lovable-uploads/cbab5aa4-b19c-4b66-a92f-0a637d471e74.png" alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
       </div>
 
       {/* Badge */}
-      <div className="flex items-center gap-2 mb-6 border rounded-full px-[10px] py-[10px] opacity-80 text-white">
+      <div className="flex items-center gap-2 mb-6 rounded-full px-[10px] py-[10px] opacity-80 text-white border-2">
         <span className="bg-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full">
           Say Hello
         </span>
