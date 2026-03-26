@@ -1,4 +1,4 @@
-import lightbulbImg from "@/assets/lightbulb-hero.png";
+
 
 const Hero = () => {
   return (
