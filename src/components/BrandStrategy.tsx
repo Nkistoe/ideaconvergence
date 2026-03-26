@@ -19,7 +19,7 @@ const BrandStrategy = () => {
         {/* Cards */}
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Branding Card */}
-          <div className="section-dark rounded-3xl p-10 flex flex-col items-start">
+          <div className="section-dark rounded-3xl p-10 items-start flex flex-col">
             <img src={brandingIcon} alt="Branding" loading="lazy" width={80} height={80} className="mb-6" />
             <h3 className="font-display text-2xl font-bold text-foreground">Branding</h3>
             <div className="mt-auto w-full h-32 bg-primary/10 rounded-2xl mt-8" />
