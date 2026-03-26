@@ -18,7 +18,7 @@ const Hero = () => {
 
       {/* Heading */}
       <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-        Where Ideas<br />
+        Where Branding<br />
         <span className="text-gradient-gold">Meet Innovation</span>
       </h1>
 
