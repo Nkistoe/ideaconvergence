@@ -2,7 +2,7 @@ const IntelligentDesign = () => {
   return (
     <section className="py-24 px-4">
       <div className="container mx-auto">
-        <div className="section-dark rounded-3xl py-20 px-8 text-center">
+        <div className="section-dark rounded-3xl py-20 px-8 text-center border-white border border-solid">
           <div className="inline-block border rounded-full px-6 py-2 mb-8 border-[#fdcd30] bg-[#fdcd30]/[0.06]">
             <span className="text-sm text-white">We Believe in </span>
           </div>
