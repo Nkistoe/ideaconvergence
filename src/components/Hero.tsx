@@ -9,7 +9,7 @@ const Hero = () => {
       </div>
 
       {/* Badge */}
-      <div className="flex items-center gap-2 mb-6">
+      <div className="flex items-center gap-2 mb-6 border rounded-full px-[10px] py-[10px] opacity-80 text-white">
         <span className="bg-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full">
           Say Hello
         </span>
