@@ -5,7 +5,7 @@ const Hero = () => {
     <section className="relative min-h-screen flex flex-col items-center justify-center text-center pt-20 px-4">
       {/* Lightbulb */}
       <div className="mb-6 animate-float">
-        <img src="/lovable-uploads/7ddc3321-b4d8-47be-b46b-381f08923b21.webp" alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
+        <img src="https://ideaconvergence.com/wp-content/uploads/2026/03/Idea-Bulb.webp" alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
       </div>
 
       {/* Badge */}
