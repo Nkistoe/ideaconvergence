@@ -1,12 +1,12 @@
 const brands = [
-  { name: "Vutomi", logo: "/placeholder.svg" },
-  { name: "UOO", logo: "/placeholder.svg" },
-  { name: "光河商务", logo: "/placeholder.svg" },
-  { name: "Ramco", logo: "/placeholder.svg" },
-  { name: "Guarde", logo: "/placeholder.svg" },
-  { name: "dubas", logo: "/placeholder.svg" },
-  { name: "italin", logo: "/placeholder.svg" },
-  { name: "Sputio", logo: "/placeholder.svg" },
+  { name: "Brand 1", logo: "/assets/brand-1.svg" },
+  { name: "Brand 2", logo: "/assets/brand-2.svg" },
+  { name: "Brand 3", logo: "/assets/brand-3.svg" },
+  { name: "Brand 4", logo: "/assets/brand-4.svg" },
+  { name: "Brand 5", logo: "/assets/brand-5.svg" },
+  { name: "Brand 6", logo: "/assets/brand-6.svg" },
+  { name: "Brand 7", logo: "/assets/brand-7.svg" },
+  { name: "Brand 8", logo: "/assets/brand-8.svg" },
 ];
 
 const TrustedBrands = () => {
