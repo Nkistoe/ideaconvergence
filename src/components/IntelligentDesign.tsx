@@ -1,33 +1,91 @@
+import { useEffect, useRef, useState } from "react";
+
+const blocks = [
+  {
+    title: "Intelligent Design",
+    description:
+      "We believe in crafting experiences that are both beautiful and functional, driven by purpose and precision.",
+    image: "/assets/asset-9.svg",
+  },
+  {
+    title: "Innovative Ideas",
+    description:
+      "Creative solutions that push boundaries and transform your brand's vision into reality.",
+    image: "/assets/asset-10.svg",
+  },
+  {
+    title: "Bespoke Solutions",
+    description:
+      "Tailored strategies crafted to meet your unique business goals and challenges.",
+    image: "/assets/asset-11.svg",
+  },
+];
+
 const IntelligentDesign = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const sectionHeight = sectionRef.current.offsetHeight;
+      const viewportHeight = window.innerHeight;
+      const scrolled = -rect.top;
+      const scrollableHeight = sectionHeight - viewportHeight;
+
+      if (scrollableHeight <= 0) return;
+
+      const progress = Math.max(0, Math.min(1, scrolled / scrollableHeight));
+      const index = Math.min(2, Math.floor(progress * 3));
+      setActiveIndex(index);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <section className="py-24 px-4">
-      <div className="container mx-auto">
-        <div className="sticky top-20 z-10">
-          <div className="section-dark rounded-3xl py-20 px-8 text-center text-primary-foreground bg-transparent border border-solid border-white/[0.39]">
+    <section
+      ref={sectionRef}
+      className="relative px-4"
+      style={{ height: "300vh" }}
+    >
+      <div className="sticky top-0 h-screen flex items-center justify-center">
+        <div className="container mx-auto">
+          <div className="text-center mb-8">
             <div className="inline-block border rounded-full px-6 py-2 mb-8 border-[#fdcd30] bg-[#fdcd30]/[0.06]">
-              <span className="text-sm text-white">We Believe in </span>
+              <span className="text-sm text-white font-body">We Believe in</span>
             </div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12">
-              Intelligent Design
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              <div className="card-dark rounded-2xl p-8 text-left hover:border-primary/30 transition-colors">
-                <h3 className="font-display text-xl md:text-2xl font-semibold text-foreground mb-3">
-                  Innovative Ideas
-                </h3>
-                <p className="text-sm text-white/70">
-                  Creative solutions that push boundaries and transform your brand's vision into reality.
-                </p>
+          </div>
+
+          <div className="relative max-w-5xl mx-auto" style={{ minHeight: "420px" }}>
+            {blocks.map((block, i) => (
+              <div
+                key={block.title}
+                className="absolute inset-0 transition-all duration-700 ease-in-out"
+                style={{
+                  opacity: activeIndex === i ? 1 : 0,
+                  transform: `translateY(${activeIndex === i ? 0 : activeIndex > i ? -40 : 40}px) scale(${activeIndex === i ? 1 : 0.95})`,
+                  zIndex: activeIndex === i ? 10 : 1,
+                  pointerEvents: activeIndex === i ? "auto" : "none",
+                }}
+              >
+                <div className="section-dark rounded-3xl py-16 px-8 text-center text-primary-foreground bg-transparent border border-solid border-white/[0.39] flex flex-col items-center">
+                  <img
+                    src={block.image}
+                    alt={block.title}
+                    className="w-24 h-24 mb-6 object-contain"
+                  />
+                  <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
+                    {block.title}
+                  </h2>
+                  <p className="text-white/70 font-body max-w-lg mx-auto text-base md:text-lg">
+                    {block.description}
+                  </p>
+                </div>
               </div>
-              <div className="card-dark rounded-2xl p-8 text-left hover:border-primary/30 transition-colors">
-                <h3 className="font-display text-xl md:text-2xl font-semibold text-foreground mb-3">
-                  Bespoke Solutions
-                </h3>
-                <p className="text-sm text-white/70">
-                  Tailored strategies crafted to meet your unique business goals and challenges.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
