@@ -2,7 +2,7 @@
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center text-center pt-20 px-4">
+    <section className="relative flex flex-col items-center justify-center text-center pt-20 pb-16 px-4 min-h-[85vh]">
       {/* Lightbulb */}
       <div className="mb-6 animate-float">
         <img src="https://ideaconvergence.com/wp-content/uploads/2026/03/Idea-Bulb.webp" alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
