@@ -71,11 +71,11 @@ const IntelligentDesign = () => {
                   pointerEvents: activeIndex === i ? "auto" : "none",
                 }}
               >
-                <div className="section-dark rounded-3xl py-16 px-8 text-center text-primary-foreground bg-transparent border border-solid border-white/[0.39] flex flex-col items-center">
+                <div className="section-dark rounded-3xl px-8 text-center text-primary-foreground bg-transparent border border-solid border-white/[0.39] flex flex-col items-center py-[150px]">
                   <img
                     src={block.image}
                     alt={block.title}
-                    className="w-24 h-24 mb-6 object-contain"
+                    className="w-24 h-24 mb-6 object-contain opacity-0"
                   />
                   <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
                     {block.title}
