@@ -71,7 +71,8 @@ const IntelligentDesign = () => {
                   pointerEvents: activeIndex === i ? "auto" : "none",
                 }}
               >
-                <div className="section-dark rounded-3xl px-8 text-center text-primary-foreground bg-transparent border border-solid border-white/[0.39] flex flex-col items-center py-[150px]">
+                <div className="section-dark rounded-3xl px-8 text-center text-primary-foreground flex flex-col items-center py-[150px]" style={{ background: 'transparent', border: 'none', position: 'relative', overflow: 'hidden' }}>
+                  <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ padding: '1px', background: 'linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)', WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)', WebkitMaskComposite: 'xor', maskComposite: 'exclude' }} />
                   <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
                     {block.title}
                   </h2>
