@@ -17,13 +17,13 @@ const Hero = () => {
       </div>
 
       {/* Heading */}
-      <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+      <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 pt-[10px] py-0">
         Where Innovative Branding<br />
         <span className="text-gradient-gold">meet your Ideas</span>
       </h1>
 
       {/* Subtext */}
-      <p className="max-w-lg mx-auto text-base md:text-lg mb-8 text-white">
+      <p className="max-w-lg mx-auto text-base md:text-lg mb-8 text-white pt-[10px] pb-[20px]">
         At Idea Convergence, we bring ideas to life with purpose,
         passion, and innovation, where ideas meet mastery, setting
         you apart from the competition.
