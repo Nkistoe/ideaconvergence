@@ -51,7 +51,7 @@ const IntelligentDesign = () => {
       className="relative px-4"
       style={{ height: "300vh" }}
     >
-      <div className="sticky top-0 h-screen py-0 pb-0 flex items-center justify-center">
+      <div className="sticky top-0 h-screen py-0 flex items-center justify-center pb-0">
         <div className="container mx-auto">
           <div className="text-center mb-8 py-[20px] pb-0 pt-[30px]">
             <div className="inline-block border rounded-full px-6 py-2 mb-8 border-[#fdcd30] bg-[#fdcd30]/[0.06]">
@@ -71,7 +71,7 @@ const IntelligentDesign = () => {
                   pointerEvents: activeIndex === i ? "auto" : "none",
                 }}
               >
-                <div className="section-dark rounded-3xl px-8 text-center text-primary-foreground flex flex-col items-center pt-[150px] pb-[150px]" style={{ background: 'transparent', border: 'none', position: 'relative', overflow: 'hidden' }}>
+                <div className="section-dark rounded-3xl px-8 text-primary-foreground flex flex-col items-center pt-[150px] pb-[150px]" style={{ background: 'transparent', border: 'none', position: 'relative', overflow: 'hidden' }}>
                   <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ padding: '1px', background: 'linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)', WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)', WebkitMaskComposite: 'xor', maskComposite: 'exclude' }} />
                   {/* Radial white glow behind headline */}
                   <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center top, rgba(255,255,255,0.10) 0%, transparent 60%)' }} />
