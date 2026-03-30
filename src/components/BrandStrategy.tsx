@@ -1,4 +1,4 @@
-import { Compass, PenTool, Monitor } from "lucide-react";
+import { Compass, PenTool, CodeXml } from "lucide-react";
 
 const blocks = [
   {
@@ -19,7 +19,7 @@ const blocks = [
     title: "Website Design",
     description:
       "We build beautiful, high-performing websites that deliver seamless user experiences and drive results.",
-    icon: Monitor,
+    icon: CodeXml,
     mediaFirst: false,
   },
 ];
