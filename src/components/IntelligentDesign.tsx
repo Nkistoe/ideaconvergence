@@ -51,7 +51,7 @@ const IntelligentDesign = () => {
       className="relative px-4"
       style={{ height: "300vh" }}
     >
-      <div className="sticky top-0 h-screen py-0 pb-0 flex items-center justify-center">
+      <div className="sticky top-0 h-screen py-0 flex items-center justify-center pb-0">
         <div className="container mx-auto">
           <div className="text-center mb-8 py-[20px] pb-0 pt-[30px]">
             <div className="inline-block border rounded-full px-6 py-2 mb-8 border-[#fdcd30] bg-[#fdcd30]/[0.06]">
