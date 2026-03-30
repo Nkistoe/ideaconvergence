@@ -1,4 +1,4 @@
-import { Compass, PenTool, Monitor } from "lucide-react";
+import { Compass, PenTool, CodeXml } from "lucide-react";
 
 const blocks = [
   {
