@@ -19,7 +19,7 @@ const blocks = [
     title: "Website Design",
     description:
       "We build beautiful, high-performing websites that deliver seamless user experiences and drive results.",
-    icon: Monitor,
+    icon: CodeXml,
     mediaFirst: false,
   },
 ];
