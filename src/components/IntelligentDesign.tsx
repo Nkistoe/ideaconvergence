@@ -73,10 +73,12 @@ const IntelligentDesign = () => {
               >
                 <div className="section-dark rounded-3xl px-8 text-center text-primary-foreground flex flex-col items-center py-[150px]" style={{ background: 'transparent', border: 'none', position: 'relative', overflow: 'hidden' }}>
                   <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ padding: '1px', background: 'linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)', WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)', WebkitMaskComposite: 'xor', maskComposite: 'exclude' }} />
-                  <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
+                  {/* Radial white glow behind headline */}
+                  <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center 45%, rgba(255,255,255,0.05) 0%, transparent 60%)' }} />
+                  <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4 relative z-10">
                     {block.title}
                   </h2>
-                  <p className="text-white/70 font-body max-w-lg mx-auto text-base md:text-lg">
+                  <p className="text-white/70 font-body max-w-lg mx-auto text-base md:text-lg relative z-10">
                     {block.description}
                   </p>
                 </div>
