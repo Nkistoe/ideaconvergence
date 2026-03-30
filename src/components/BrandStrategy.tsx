@@ -49,8 +49,8 @@ const BrandStrategy = () => {
             const Icon = block.icon;
 
             const textContent = (
-              <div className="flex flex-col justify-center h-full">
-                <Icon size={80} className="text-primary mb-6" strokeWidth={1.2} />
+              <div className="flex-col h-full flex items-start justify-center pl-[50px]">
+                <Icon size={80} className="text-primary mb-6 text-center" strokeWidth={1.2} />
                 <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
                   {block.title}
                 </h2>
