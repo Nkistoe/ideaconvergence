@@ -2,7 +2,7 @@
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 py-[40px] pb-0 pt-0 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 py-[40px] pb-0 pt-0">
       {/* Yellow glow at bottom fading upward */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1560px] h-[975px] pointer-events-none animate-hero-glow" style={{ background: 'radial-gradient(ellipse at center bottom, hsl(45 96% 53% / 0.25) 0%, hsl(45 96% 53% / 0.08) 30%, transparent 70%)', zIndex: 0 }} />
       {/* Lightbulb */}
@@ -32,9 +32,9 @@ const Hero = () => {
       </p>
 
       {/* CTA */}
-      <button className="bg-foreground text-background px-8 py-3 rounded-full text-sm font-semibold hover:bg-muted-foreground transition-colors">
+      <a href="#we-believe" className="bg-foreground text-background px-8 py-3 rounded-full text-sm font-semibold hover:bg-muted-foreground transition-colors">
         Explore Ideas →
-      </button>
+      </a>
     </section>
   );
 };

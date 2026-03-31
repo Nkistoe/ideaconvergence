@@ -47,6 +47,7 @@ const IntelligentDesign = () => {
 
   return (
     <section
+      id="we-believe"
       ref={sectionRef}
       className="relative px-4"
       style={{ height: "300vh" }}
