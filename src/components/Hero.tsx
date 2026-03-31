@@ -32,9 +32,9 @@ const Hero = () => {
       </p>
 
       {/* CTA */}
-      <button className="bg-foreground text-background px-8 py-3 rounded-full text-sm font-semibold hover:bg-muted-foreground transition-colors">
+      <a href="#we-believe" className="bg-foreground text-background px-8 py-3 rounded-full text-sm font-semibold hover:bg-muted-foreground transition-colors">
         Explore Ideas →
-      </button>
+      </a>
     </section>
   );
 };
