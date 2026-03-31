@@ -1,12 +1,6 @@
 const brands = [
-  { name: "Brand 1", logo: "/assets/brand-1.svg" },
-  { name: "Brand 2", logo: "/assets/brand-2.svg" },
-  { name: "Brand 3", logo: "/assets/brand-3.svg" },
-  { name: "Brand 4", logo: "/assets/brand-4.svg" },
-  { name: "Brand 5", logo: "/assets/brand-5.svg" },
-  { name: "Brand 6", logo: "/assets/brand-6.svg" },
-  { name: "Brand 7", logo: "/assets/brand-7.svg" },
-  { name: "Brand 8", logo: "/assets/brand-8.svg" },
+  "Vutomi", "UOO", "光河商务", "Ramco",
+  "Guarde", "dubas", "italin", "Sputio",
 ];
 
 const TrustedBrands = () => {
@@ -19,14 +13,10 @@ const TrustedBrands = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
           {brands.map((brand) => (
             <div
-              key={brand.name}
+              key={brand}
               className="card-dark flex items-center justify-center py-5 px-6 hover:border-primary/30 transition-colors"
             >
-              <img
-                src={brand.logo}
-                alt={brand.name}
-                className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
-              />
+              <span className="text-muted-foreground font-semibold text-lg">{brand}</span>
             </div>
           ))}
         </div>

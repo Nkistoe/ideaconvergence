@@ -87,16 +87,11 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
         },
-        "hero-glow": {
-          "0%, 100%": { opacity: "0.6", transform: "translateX(-50%) scale(1)" },
-          "50%": { opacity: "1", transform: "translateX(-50%) scale(1.1)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "float": "float 3s ease-in-out infinite",
-        "hero-glow": "hero-glow 4s ease-in-out infinite",
       },
     },
   },
