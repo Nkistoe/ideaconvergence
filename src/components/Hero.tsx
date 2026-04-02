@@ -7,7 +7,7 @@ const Hero = () => {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1560px] h-[975px] pointer-events-none animate-hero-glow" style={{ background: 'radial-gradient(ellipse at center bottom, hsl(45 96% 53% / 0.25) 0%, hsl(45 96% 53% / 0.08) 30%, transparent 70%)', zIndex: 0 }} />
       {/* Lightbulb */}
       <div className="mb-6 animate-float">
-        <img src="https://ideaconvergence.com/wp-content/uploads/2026/03/Idea-Bulb.webp" alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
+        <img src="/idea-bulb.png" alt="Innovation lightbulb" width={180} height={180} className="drop-shadow-[0_0_40px_hsl(45,96%,53%,0.4)]" />
       </div>
 
       {/* Badge */}
