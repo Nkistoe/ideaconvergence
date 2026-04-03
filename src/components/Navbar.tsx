@@ -1,7 +1,15 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-const navLinks = ["Home", "About", "Services", "Projects", "Blog", "Extras"];
+const navLinks = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Services", to: "#" },
+  { label: "Projects", to: "#" },
+  { label: "Blog", to: "#" },
+  { label: "Extras", to: "#" },
+];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -16,13 +24,13 @@ const Navbar = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
-              key={link}
-              href="#"
+            <Link
+              key={link.label}
+              to={link.to}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              {link}
-            </a>
+              {link.label}
+            </Link>
           ))}
         </div>
 
@@ -43,9 +51,9 @@ const Navbar = () => {
       {mobileOpen && (
         <div className="md:hidden bg-card border-t border-border px-4 py-6 space-y-4">
           {navLinks.map((link) => (
-            <a key={link} href="#" className="block text-muted-foreground hover:text-foreground">
-              {link}
-            </a>
+            <Link key={link.label} to={link.to} className="block text-muted-foreground hover:text-foreground" onClick={() => setMobileOpen(false)}>
+              {link.label}
+            </Link>
           ))}
           <button className="w-full bg-primary text-primary-foreground py-2.5 rounded-full text-sm font-semibold">
             Get In Touch
