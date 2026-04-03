@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Services", to: "#" },
   { label: "Projects", to: "#" },
   { label: "Blog", to: "#" },
-  { label: "Extras", to: "#" },
+  { label: "Contact", to: "#" },
 ];
 
 const Navbar = () => {
