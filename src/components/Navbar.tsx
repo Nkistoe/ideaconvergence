@@ -1,7 +1,15 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-const navLinks = ["Home", "About", "Services", "Projects", "Blog", "Extras"];
+const navLinks = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Services", to: "#" },
+  { label: "Projects", to: "#" },
+  { label: "Blog", to: "#" },
+  { label: "Extras", to: "#" },
+];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
