@@ -51,9 +51,9 @@ const Navbar = () => {
       {mobileOpen && (
         <div className="md:hidden bg-card border-t border-border px-4 py-6 space-y-4">
           {navLinks.map((link) => (
-            <a key={link} href="#" className="block text-muted-foreground hover:text-foreground">
-              {link}
-            </a>
+            <Link key={link.label} to={link.to} className="block text-muted-foreground hover:text-foreground" onClick={() => setMobileOpen(false)}>
+              {link.label}
+            </Link>
           ))}
           <button className="w-full bg-primary text-primary-foreground py-2.5 rounded-full text-sm font-semibold">
             Get In Touch
