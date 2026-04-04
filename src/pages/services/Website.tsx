@@ -1,0 +1,74 @@
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { CodeXml, ArrowRight } from "lucide-react";
+
+const Website = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      <section className="relative flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 overflow-hidden">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] pointer-events-none" style={{ background: "radial-gradient(ellipse at center bottom, hsl(45 96% 53% / 0.12) 0%, transparent 70%)" }} />
+        <CodeXml size={64} className="text-primary mb-6" strokeWidth={1.2} />
+        <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+          <span className="text-gradient-gold">Website Design</span>
+        </h1>
+        <p className="max-w-lg mx-auto text-base md:text-lg mb-8 text-muted-foreground">
+          We build beautiful, high-performing websites that deliver seamless user experiences and drive results.
+        </p>
+      </section>
+
+      <section className="px-4 py-24">
+        <div className="container mx-auto max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-block border rounded-full px-6 py-2 mb-6 border-primary bg-primary/[0.06]">
+                <span className="text-sm text-foreground font-body">Our Process</span>
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Websites That<br /><span className="text-gradient-gold">Perform</span>
+              </h2>
+              <p className="text-muted-foreground text-base leading-relaxed mb-4">
+                Every website we build is crafted with purpose — combining stunning design with robust functionality to create digital experiences that convert visitors into customers.
+              </p>
+              <p className="text-muted-foreground text-base leading-relaxed">
+                From responsive design to SEO optimisation, we handle every aspect of web development to ensure your site stands out and delivers measurable results.
+              </p>
+            </div>
+            <div className="w-full h-[350px] rounded-3xl" style={{ background: "hsl(225 30% 15%)", border: "1px solid hsl(225 20% 20%)" }} />
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-24">
+        <div className="container mx-auto max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {["UI/UX Design", "Web Development", "E-Commerce"].map((title) => (
+              <div key={title} className="relative rounded-3xl p-8 overflow-hidden">
+                <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ padding: "1px", background: "linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)", WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude" }} />
+                <h3 className="font-display text-xl font-bold text-foreground mb-2">{title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">Expert solutions designed to elevate your digital presence and drive engagement.</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-24">
+        <div className="container mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+            Ready for a Website That<br /><span className="text-gradient-gold">Converts?</span>
+          </h2>
+          <p className="text-muted-foreground max-w-lg mx-auto text-base leading-relaxed mb-8">Let's build a digital experience your audience will love.</p>
+          <button className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
+            Get In Touch <ArrowRight size={16} />
+          </button>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Website;
