@@ -17,6 +17,8 @@ import WebDesignPortfolio from "./pages/portfolio/WebDesign.tsx";
 import BrandingPortfolio from "./pages/portfolio/BrandingPortfolio.tsx";
 import GraphicDesignPortfolio from "./pages/portfolio/GraphicDesignPortfolio.tsx";
 import Contact from "./pages/Contact.tsx";
+import Blog from "./pages/Blog.tsx";
+import BlogArticle from "./pages/blog/BlogArticle.tsx";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +42,8 @@ const App = () => (
           <Route path="/portfolio/branding" element={<BrandingPortfolio />} />
           <Route path="/portfolio/graphic-design" element={<GraphicDesignPortfolio />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
