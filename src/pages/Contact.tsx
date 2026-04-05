@@ -83,7 +83,7 @@ const Contact = () => {
                   <MapPin size={20} className="text-primary mt-0.5" />
                   <div>
                     <p className="text-foreground text-sm font-semibold">Location</p>
-                    <p className="text-muted-foreground text-sm">London, United Kingdom</p>
+                    <p className="text-muted-foreground text-sm">Rivonia, Sandton</p>
                   </div>
                 </div>
               </div>
