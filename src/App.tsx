@@ -12,6 +12,11 @@ import GraphicDesign from "./pages/services/GraphicDesign.tsx";
 import SocialMediaMarketing from "./pages/services/SocialMediaMarketing.tsx";
 import PayPerClick from "./pages/services/PayPerClick.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Portfolio from "./pages/Portfolio.tsx";
+import WebDesignPortfolio from "./pages/portfolio/WebDesign.tsx";
+import BrandingPortfolio from "./pages/portfolio/BrandingPortfolio.tsx";
+import GraphicDesignPortfolio from "./pages/portfolio/GraphicDesignPortfolio.tsx";
+import Contact from "./pages/Contact.tsx";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +35,11 @@ const App = () => (
           <Route path="/services/graphic-design" element={<GraphicDesign />} />
           <Route path="/services/social-media-marketing" element={<SocialMediaMarketing />} />
           <Route path="/services/pay-per-click" element={<PayPerClick />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/web-design" element={<WebDesignPortfolio />} />
+          <Route path="/portfolio/branding" element={<BrandingPortfolio />} />
+          <Route path="/portfolio/graphic-design" element={<GraphicDesignPortfolio />} />
+          <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
