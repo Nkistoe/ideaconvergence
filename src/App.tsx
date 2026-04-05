@@ -42,6 +42,8 @@ const App = () => (
           <Route path="/portfolio/branding" element={<BrandingPortfolio />} />
           <Route path="/portfolio/graphic-design" element={<GraphicDesignPortfolio />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
