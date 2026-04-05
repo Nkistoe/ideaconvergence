@@ -17,6 +17,8 @@ import WebDesignPortfolio from "./pages/portfolio/WebDesign.tsx";
 import BrandingPortfolio from "./pages/portfolio/BrandingPortfolio.tsx";
 import GraphicDesignPortfolio from "./pages/portfolio/GraphicDesignPortfolio.tsx";
 import Contact from "./pages/Contact.tsx";
+import Blog from "./pages/Blog.tsx";
+import BlogArticle from "./pages/blog/BlogArticle.tsx";
 
 const queryClient = new QueryClient();
 
