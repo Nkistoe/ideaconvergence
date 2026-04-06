@@ -1,17 +1,18 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContactFormDialog from "@/components/ContactFormDialog";
 import { Compass, ArrowRight } from "lucide-react";
 
 const Branding = () => {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
       <section className="relative flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 overflow-hidden">
-        <div
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at center bottom, hsl(45 96% 53% / 0.12) 0%, transparent 70%)" }}
-        />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] pointer-events-none" style={{ background: "radial-gradient(ellipse at center bottom, hsl(45 96% 53% / 0.12) 0%, transparent 70%)" }} />
         <Compass size={64} className="text-primary mb-6" strokeWidth={1.2} />
         <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
           <span className="text-gradient-gold">Branding</span>
@@ -63,12 +64,13 @@ const Branding = () => {
             Ready to Build Your<br /><span className="text-gradient-gold">Brand Identity?</span>
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto text-base leading-relaxed mb-8">Let's create a brand that truly represents who you are.</p>
-          <button className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
+          <button onClick={() => setContactOpen(true)} className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
             Get In Touch <ArrowRight size={16} />
           </button>
         </div>
       </section>
 
+      <ContactFormDialog open={contactOpen} onOpenChange={setContactOpen} />
       <Footer />
     </div>
   );

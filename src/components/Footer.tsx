@@ -1,3 +1,5 @@
+import SubscribeForm from "@/components/SubscribeForm";
+
 const footerLinks = {
   column1: ["Home", "About", "Services ↓", "Blog", "Portfolio", "Contact us"],
   column2: ["Privacy Policy", "Resources", "Terms", "FAQs"],
@@ -7,6 +9,11 @@ const Footer = () => {
   return (
     <footer className="section-dark py-16 px-4 mt-12">
       <div className="container mx-auto">
+        {/* Subscribe */}
+        <div className="mb-12">
+          <SubscribeForm />
+        </div>
+
         <div className="grid md:grid-cols-3 gap-12">
           {/* Logo */}
           <div>
