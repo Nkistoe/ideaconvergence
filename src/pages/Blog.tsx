@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContactFormDialog from "@/components/ContactFormDialog";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -55,6 +57,8 @@ export const blogPosts = [
 ];
 
 const Blog = () => {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -68,15 +72,11 @@ const Blog = () => {
           }}
         />
         <div className="flex items-center gap-2 mb-6 rounded-full px-[10px] py-[10px] text-foreground border border-border">
-          <span className="bg-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full">
-            Blog
-          </span>
+          <span className="bg-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full">Blog</span>
           <span className="text-sm text-foreground">Insights & Ideas</span>
         </div>
         <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-          Thoughts That
-          <br />
-          <span className="text-gradient-gold">Inspire Action</span>
+          Thoughts That<br /><span className="text-gradient-gold">Inspire Action</span>
         </h1>
         <p className="max-w-lg mx-auto text-base md:text-lg mb-8 text-muted-foreground">
           Insights on branding, design, marketing, and everything in between — straight from our team.
@@ -93,38 +93,17 @@ const Blog = () => {
                 to={`/blog/${post.slug}`}
                 className="group relative rounded-3xl overflow-hidden transition-all hover:scale-[1.02]"
               >
-                {/* Gradient border */}
-                <div
-                  className="absolute inset-0 rounded-3xl pointer-events-none"
-                  style={{
-                    padding: "1px",
-                    background: "linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)",
-                    WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                    WebkitMaskComposite: "xor",
-                    maskComposite: "exclude",
-                  }}
-                />
-
-                {/* Thumbnail placeholder */}
+                <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ padding: "1px", background: "linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)", WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude" }} />
                 <div className="w-full h-[180px]" style={{ background: "hsl(225 30% 15%)" }} />
-
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                      {post.category}
-                    </span>
+                    <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">{post.category}</span>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                    {post.title}
-                  </h3>
+                  <h3 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{post.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-4">{post.excerpt}</p>
                   <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar size={12} /> {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock size={12} /> {post.readTime}
-                    </span>
+                    <span className="inline-flex items-center gap-1"><Calendar size={12} /> {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+                    <span className="inline-flex items-center gap-1"><Clock size={12} /> {post.readTime}</span>
                   </div>
                 </div>
               </Link>
@@ -133,6 +112,22 @@ const Blog = () => {
         </div>
       </section>
 
+      {/* CTA */}
+      <section className="px-4 py-24">
+        <div className="container mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+            Have a Project in<br /><span className="text-gradient-gold">Mind?</span>
+          </h2>
+          <p className="text-muted-foreground max-w-lg mx-auto text-base leading-relaxed mb-8">
+            Let's discuss how we can help bring your vision to life.
+          </p>
+          <button onClick={() => setContactOpen(true)} className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
+            Get In Touch <ArrowRight size={16} />
+          </button>
+        </div>
+      </section>
+
+      <ContactFormDialog open={contactOpen} onOpenChange={setContactOpen} />
       <Footer />
     </div>
   );

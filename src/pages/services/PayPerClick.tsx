@@ -1,8 +1,12 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContactFormDialog from "@/components/ContactFormDialog";
 import { MousePointerClick, ArrowRight } from "lucide-react";
 
 const PayPerClick = () => {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -60,12 +64,13 @@ const PayPerClick = () => {
             Ready to Maximise Your<br /><span className="text-gradient-gold">Ad Performance?</span>
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto text-base leading-relaxed mb-8">Let's create campaigns that deliver real, measurable growth.</p>
-          <button className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
+          <button onClick={() => setContactOpen(true)} className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
             Get In Touch <ArrowRight size={16} />
           </button>
         </div>
       </section>
 
+      <ContactFormDialog open={contactOpen} onOpenChange={setContactOpen} />
       <Footer />
     </div>
   );
