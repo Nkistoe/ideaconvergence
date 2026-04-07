@@ -47,28 +47,20 @@ const Navbar = () => {
           {navLinks.map((link) =>
             link.hasDropdown ? (
               <div key={link.label} className="relative" ref={dropdownRef}>
-                <button
+                <Link
+                  to="/services"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-                  onClick={() => setServicesOpen(!servicesOpen)}
                   onMouseEnter={() => setServicesOpen(true)}
                 >
                   {link.label}
                   <ChevronDown size={14} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                </button>
+                </Link>
                 {servicesOpen && (
                   <div
                     className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-lg py-2 z-50"
                     onMouseEnter={() => setServicesOpen(true)}
                     onMouseLeave={() => setServicesOpen(false)}
                   >
-                    <Link
-                      to="/services"
-                      className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      All Services
-                    </Link>
-                    <div className="h-px bg-border mx-2 my-1" />
                     {serviceLinks.map((s) => (
                       <Link
                         key={s.label}
@@ -113,18 +105,23 @@ const Navbar = () => {
           {navLinks.map((link) =>
             link.hasDropdown ? (
               <div key={link.label}>
-                <button
+                <Link
+                  to="/services"
                   className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground"
-                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  onClick={(e) => {
+                    if (mobileServicesOpen) {
+                      setMobileOpen(false);
+                    } else {
+                      e.preventDefault();
+                      setMobileServicesOpen(true);
+                    }
+                  }}
                 >
                   {link.label}
                   <ChevronDown size={14} className={`transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                </button>
+                </Link>
                 {mobileServicesOpen && (
                   <div className="ml-4 mt-2 space-y-2">
-                    <Link to="/services" className="block text-muted-foreground hover:text-foreground text-sm" onClick={() => setMobileOpen(false)}>
-                      All Services
-                    </Link>
                     {serviceLinks.map((s) => (
                       <Link key={s.label} to={s.to} className="block text-muted-foreground hover:text-foreground text-sm" onClick={() => setMobileOpen(false)}>
                         {s.label}
