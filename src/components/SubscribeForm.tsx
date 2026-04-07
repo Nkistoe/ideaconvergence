@@ -18,34 +18,24 @@ const SubscribeForm = () => {
   };
 
   return (
-    <div className="relative rounded-3xl p-8 overflow-hidden">
-      <div
-        className="absolute inset-0 rounded-3xl pointer-events-none"
-        style={{
-          padding: "1px",
-          background: "linear-gradient(to bottom, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%)",
-          WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-          WebkitMaskComposite: "xor",
-          maskComposite: "exclude",
-        }}
-      />
-      <div className="flex items-center gap-2 mb-3">
-        <Mail size={20} className="text-primary" strokeWidth={1.5} />
-        <h3 className="font-display text-lg font-bold text-foreground">Stay in the Loop</h3>
+    <div className="rounded-2xl p-5">
+      <div className="flex items-center gap-2 mb-2">
+        <Mail size={16} className="text-primary" strokeWidth={1.5} />
+        <h3 className="font-display text-sm font-bold text-foreground">Stay in the Loop</h3>
       </div>
-      <p className="text-muted-foreground text-sm mb-4">
-        Subscribe to get the latest insights on branding, design, and marketing delivered to your inbox.
+      <p className="text-muted-foreground text-xs mb-3">
+        Get the latest insights on branding, design, and marketing.
       </p>
-      <form onSubmit={handleSubmit} className="flex gap-3">
+      <form onSubmit={handleSubmit} className="flex gap-2">
         <Input
           type="email"
           placeholder="Your email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="flex-1"
+          className="flex-1 h-9 text-sm"
         />
-        <Button type="submit" className="rounded-full px-6">
+        <Button type="submit" className="rounded-full px-5 h-9 text-xs">
           Subscribe
         </Button>
       </form>
