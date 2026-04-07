@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContactFormDialog from "@/components/ContactFormDialog";
 import { Link } from "react-router-dom";
 import { Compass, CodeXml, PenTool, Share2, MousePointerClick, ArrowRight } from "lucide-react";
 
