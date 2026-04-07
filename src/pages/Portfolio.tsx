@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContactFormDialog from "@/components/ContactFormDialog";
 import { ArrowRight, Globe, Palette, PenTool } from "lucide-react";
 import { Link } from "react-router-dom";
 
