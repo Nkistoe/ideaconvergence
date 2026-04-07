@@ -47,28 +47,20 @@ const Navbar = () => {
           {navLinks.map((link) =>
             link.hasDropdown ? (
               <div key={link.label} className="relative" ref={dropdownRef}>
-                <button
+                <Link
+                  to="/services"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-                  onClick={() => setServicesOpen(!servicesOpen)}
                   onMouseEnter={() => setServicesOpen(true)}
                 >
                   {link.label}
                   <ChevronDown size={14} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                </button>
+                </Link>
                 {servicesOpen && (
                   <div
                     className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-lg py-2 z-50"
                     onMouseEnter={() => setServicesOpen(true)}
                     onMouseLeave={() => setServicesOpen(false)}
                   >
-                    <Link
-                      to="/services"
-                      className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      All Services
-                    </Link>
-                    <div className="h-px bg-border mx-2 my-1" />
                     {serviceLinks.map((s) => (
                       <Link
                         key={s.label}
