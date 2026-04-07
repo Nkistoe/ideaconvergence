@@ -105,18 +105,23 @@ const Navbar = () => {
           {navLinks.map((link) =>
             link.hasDropdown ? (
               <div key={link.label}>
-                <button
+                <Link
+                  to="/services"
                   className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground"
-                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  onClick={(e) => {
+                    if (mobileServicesOpen) {
+                      setMobileOpen(false);
+                    } else {
+                      e.preventDefault();
+                      setMobileServicesOpen(true);
+                    }
+                  }}
                 >
                   {link.label}
                   <ChevronDown size={14} className={`transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                </button>
+                </Link>
                 {mobileServicesOpen && (
                   <div className="ml-4 mt-2 space-y-2">
-                    <Link to="/services" className="block text-muted-foreground hover:text-foreground text-sm" onClick={() => setMobileOpen(false)}>
-                      All Services
-                    </Link>
                     {serviceLinks.map((s) => (
                       <Link key={s.label} to={s.to} className="block text-muted-foreground hover:text-foreground text-sm" onClick={() => setMobileOpen(false)}>
                         {s.label}
