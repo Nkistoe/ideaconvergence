@@ -39,6 +39,8 @@ const services = [
 ];
 
 const Services = () => {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
