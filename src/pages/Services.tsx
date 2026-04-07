@@ -114,12 +114,13 @@ const Services = () => {
           <p className="text-muted-foreground max-w-lg mx-auto text-base leading-relaxed mb-8">
             Let's discuss how our services can help you achieve your goals.
           </p>
-          <button className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
+          <button onClick={() => setContactOpen(true)} className="bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-glow transition-colors inline-flex items-center gap-2">
             Get In Touch <ArrowRight size={16} />
           </button>
         </div>
       </section>
 
+      <ContactFormDialog open={contactOpen} onOpenChange={setContactOpen} />
       <Footer />
     </div>
   );
