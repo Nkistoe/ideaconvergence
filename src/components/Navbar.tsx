@@ -1,6 +1,6 @@
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 const serviceLinks = [
   { label: "Branding", to: "/services/branding" },
@@ -48,7 +48,7 @@ const Navbar = () => {
             link.hasDropdown ? (
               <div key={link.label} className="relative" ref={dropdownRef}>
                 <Link
-                  to="/services"
+                  href="/services"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
                   onMouseEnter={() => setServicesOpen(true)}
                 >
@@ -64,7 +64,7 @@ const Navbar = () => {
                     {serviceLinks.map((s) => (
                       <Link
                         key={s.label}
-                        to={s.to}
+                        href={s.to}
                         className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
                         onClick={() => setServicesOpen(false)}
                       >
@@ -77,7 +77,7 @@ const Navbar = () => {
             ) : (
               <Link
                 key={link.label}
-                to={link.to}
+                href={link.to}
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
@@ -106,7 +106,7 @@ const Navbar = () => {
             link.hasDropdown ? (
               <div key={link.label}>
                 <Link
-                  to="/services"
+                  href="/services"
                   className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground"
                   onClick={(e) => {
                     if (mobileServicesOpen) {
@@ -123,7 +123,7 @@ const Navbar = () => {
                 {mobileServicesOpen && (
                   <div className="ml-4 mt-2 space-y-2">
                     {serviceLinks.map((s) => (
-                      <Link key={s.label} to={s.to} className="block text-muted-foreground hover:text-foreground text-sm" onClick={() => setMobileOpen(false)}>
+                      <Link key={s.label} href={s.to} className="block text-muted-foreground hover:text-foreground text-sm" onClick={() => setMobileOpen(false)}>
                         {s.label}
                       </Link>
                     ))}
@@ -131,7 +131,7 @@ const Navbar = () => {
                 )}
               </div>
             ) : (
-              <Link key={link.label} to={link.to} className="block text-muted-foreground hover:text-foreground" onClick={() => setMobileOpen(false)}>
+              <Link key={link.label} href={link.to} className="block text-muted-foreground hover:text-foreground" onClick={() => setMobileOpen(false)}>
                 {link.label}
               </Link>
             )
