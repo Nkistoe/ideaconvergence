@@ -14,8 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Brockmann", "sans-serif"],
-        body: ["Poppins", "sans-serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        display: ["Inter", "sans-serif"],
+        body: ["Inter", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,13 +63,21 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        gold: {
-          DEFAULT: "hsl(var(--primary))",
-          glow: "hsl(var(--gold-glow))",
+        omni: {
+          bg: "rgb(var(--omni-bg) / <alpha-value>)",
+          panel: "rgb(var(--omni-panel) / <alpha-value>)",
+          panelAlt: "rgb(var(--omni-panel-alt) / <alpha-value>)",
+          border: "rgb(var(--omni-border) / <alpha-value>)",
+          violet: "rgb(var(--omni-violet) / <alpha-value>)",
+          lilac: "rgb(var(--omni-lilac) / <alpha-value>)",
+          text: "rgb(var(--omni-text) / <alpha-value>)",
+          muted: "rgb(var(--omni-muted) / <alpha-value>)",
         },
-        navy: {
-          light: "hsl(var(--navy-light))",
-        },
+      },
+      boxShadow: {
+        glow: "0 0 40px rgba(139, 92, 246, 0.35), 0 0 90px rgba(139, 92, 246, 0.14)",
+        "glow-sm": "0 0 24px rgba(139, 92, 246, 0.28)",
+        panel: "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 24px 48px -28px rgba(0,0,0,0.85)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -83,20 +93,20 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "float": {
+        float: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
         },
-        "hero-glow": {
-          "0%, 100%": { opacity: "0.6", transform: "translateX(-50%) scale(1)" },
-          "50%": { opacity: "1", transform: "translateX(-50%) scale(1.1)" },
+        "omni-pulse": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.35" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "float": "float 3s ease-in-out infinite",
-        "hero-glow": "hero-glow 4s ease-in-out infinite",
+        float: "float 3s ease-in-out infinite",
+        "omni-pulse": "omni-pulse 2s ease-in-out infinite",
       },
     },
   },

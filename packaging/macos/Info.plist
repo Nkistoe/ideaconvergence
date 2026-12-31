@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Omni Dev</string>
+	<key>CFBundleExecutable</key>
+	<string>OmniDev</string>
+	<key>CFBundleIconFile</key>
+	<string>OmniDev.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.omni.omnidev</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Omni Dev</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.13</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.developer-tools</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+
+	<!--
+	  App Transport Security (ATS).
+
+	  Since macOS 10.11 / iOS 9, ATS blocks cleartext HTTP by default. The Omni
+	  Dev window is a WKWebView that talks to the local backend over plain HTTP
+	  at http://127.0.0.1:4317, so without this exemption the web view would be
+	  unable to reach the backend on loopback.
+
+	  NSAllowsLocalNetworking = true permits connections to loopback and
+	  link-local hosts while leaving ATS fully enforced for every public origin
+	  (so remote provider APIs still require HTTPS). This is the minimum-scope
+	  exemption: we do NOT set NSAllowsArbitraryLoads.
+	-->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

@@ -9,8 +9,12 @@ lerna-debug.log*
 
 node_modules
 dist
+/dist
 dist-ssr
 *.local
+
+# Bundled single-file backend produced by `npm run bundle:api`
+/dist-backend
 
 # Editor directories and files
 .vscode/*
