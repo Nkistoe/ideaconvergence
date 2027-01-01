@@ -69,12 +69,20 @@ outside macOS. Add and test keys under **Omni AI → Provider connection setting
 
 ## macOS application
 
-`packaging/macos/` contains a real AppKit (not SwiftUI) wrapper targeting macOS 10.13+, a launcher
-that starts and health-checks the bundled backend, a Keychain helper, and `build-app.sh` /
-`build-pkg.sh` to produce `Omni Dev.app` / `Omni Dev.pkg`.
+`packaging/macos/` builds a genuine native macOS app: an **AppKit** (not SwiftUI) launcher
+targeting macOS 10.13+ with a `WKWebView` window, a Keychain helper, an app icon
+(`make-icon.py` → `OmniDev.icns`), and scripts that bundle the backend, a Node runtime and the web
+build into `Omni Dev.app` (and `Omni Dev.pkg`).
 
-These must be built **on macOS** with Xcode command-line tools. They have **not** been built or
-verified on this project's development host — see the compatibility matrix for the honest status.
+```bash
+npm run package:mac        # -> dist/Omni Dev.app
+npm run package:mac:pkg    # -> dist/Omni Dev.pkg
+npm run icon:mac           # regenerate the app icon
+```
+
+These must be built **on macOS** with Xcode command-line tools — the scripts deliberately refuse to
+run on other hosts. They have **not** been built or verified on this project's development host; see
+[docs/COMPATIBILITY_MATRIX.md](docs/COMPATIBILITY_MATRIX.md) for the honest status.
 
 ## Testing
 

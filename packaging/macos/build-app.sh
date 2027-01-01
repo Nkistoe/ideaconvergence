@@ -162,13 +162,20 @@ echo "==> Copying web build into Contents/Resources/web"
 cp -R "$WEB_STAGE/." "$APP/Contents/Resources/web/"
 
 # ---------------------------------------------------------------------------
-# Icon (optional).
+# App icon. The .icns is a committed source asset; if it is missing we try to
+# regenerate it from make-icon.py (pure-Python, runs on any host) so the app
+# never ships with the generic system icon.
 # ---------------------------------------------------------------------------
-if [[ -f "$ROOT/packaging/macos/OmniDev.icns" ]]; then
+ICNS="$ROOT/packaging/macos/OmniDev.icns"
+if [[ ! -f "$ICNS" ]] && command -v python3 >/dev/null 2>&1; then
+  echo "==> OmniDev.icns missing — regenerating (packaging/macos/make-icon.py)"
+  python3 "$ROOT/packaging/macos/make-icon.py" "$ICNS" || true
+fi
+if [[ -f "$ICNS" ]]; then
   echo "==> Installing app icon"
-  cp "$ROOT/packaging/macos/OmniDev.icns" "$APP/Contents/Resources/OmniDev.icns"
+  cp "$ICNS" "$APP/Contents/Resources/OmniDev.icns"
 else
-  echo "warning: packaging/macos/OmniDev.icns not found — the app will use the generic icon." >&2
+  echo "warning: no OmniDev.icns and could not generate one — the app will use the generic icon." >&2
 fi
 
 # ---------------------------------------------------------------------------
